@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 3 - Countdown Timer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS riêng cho phần giải thích */
+        .explanation-section {
+            background-color: #e6f7ff; /* Nền xanh nước biển nhạt */
+            border-left: 5px solid #3498db; /* Viền xanh đậm bên trái */
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        .explanation-section h3 {
+            color: #3498db; /* Màu tiêu đề */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .explanation-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .explanation-section ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #333;
+        }
+        .explanation-section ul li {
+            margin-bottom: 5px;
+        }
+        .explanation-section strong {
+            color: #2c3e50;
+        }
+        .explanation-section code {
+            background-color: #f0f0f0;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bài tập 3: Đồng hồ Đếm Ngược</h1>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="baitap01.html">Bài tập 1</a>
+            <a href="baitap02.html">Bài tập 2</a>
+            <a href="baitap03.html" class="active">Bài tập 3</a>
+        </nav>
+    </header>
+
+    <main class="container timer-container" id="baitap03-page">
+        <h2>Thời gian còn lại</h2>
+        <div id="timer-display">10:00</div>
+
+        <div class="timer-controls">
+            <button id="start-btn" class="btn-timer-control">Bắt đầu Đếm ngược</button>
+        </div>
+    </main>
+
+    <div id="modal-alert" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <p>Hết thời gian làm bài!</p>
+            <button class="btn-modal-close">Đã hiểu</button>
+        </div>
+    </div>
+
+    <div class="container explanation-section">
+        <h3>Giải thích Logic tư duy (Bài tập 3)</h3>
+        <p><strong>1. Xử lý Interval để tránh Memory Leak:</strong></p>
+        <ul>
+            <li>Hàm `setInterval(func, delay)` trong JavaScript sẽ gọi `func` lặp đi lặp lại sau mỗi `delay` mili giây. Nó trả về một ID duy nhất.</li>
+            <li>Để tránh `Memory Leak` (rò rỉ bộ nhớ), tức là việc hàm vẫn chạy ngầm ngay cả khi không còn cần thiết, chúng ta phải <strong>dừng `setInterval` một cách rõ ràng</strong> khi đồng hồ kết thúc.</li>
+            <li><strong>Cách thực hiện:</strong>
+                <ul>
+                    <li>Gán ID của `setInterval` vào một biến (`let countdownIntervalId = setInterval(...)`).</li>
+                    <li>Khi `totalSecondsLeft` đạt đến 0 hoặc nhỏ hơn, gọi `clearInterval(countdownIntervalId)` để hủy bỏ vòng lặp.</li>
+                </ul>
+            </li>
+            <li>Nếu không dừng, hàm `updateCountdown` sẽ vẫn được gọi mỗi giây vĩnh viễn, tiêu tốn tài nguyên CPU không cần thiết, đặc biệt nguy hiểm trong các ứng dụng lớn hoặc SPA khi người dùng chuyển trang.</li>
+        </ul>
+
+        <p><strong>2. CSS Animation khi thời gian dưới 1 phút:</strong></p>
+        <ul>
+            <li>Khi `totalSecondsLeft` nhỏ hơn 60 giây (và lớn hơn 0), JavaScript sẽ thêm class `urgent` vào phần tử `#timer-display`.</li>
+            <li>Class `urgent` trong `style.css` được định nghĩa để:
+                <ul>
+                    <li>Đổi màu chữ của đồng hồ sang đỏ (`color: #e74c3c`).</li>
+                    <li>Kích hoạt CSS `animation: blinker 1s linear infinite alternate;` làm cho đồng hồ nhấp nháy, thu phóng nhẹ liên tục.</li>
+                </ul>
+            </li>
+            <li>Khi thời gian không còn trong khoảng "khẩn cấp" (ví dụ: khi hết giờ hẳn), class `urgent` sẽ được gỡ bỏ để dừng animation.</li>
+        </ul>
+
+        <p><strong>3. Hiển thị Modal Alert khi hết thời gian:</strong></p>
+        <ul>
+            <li>Khi `totalSecondsLeft` về 0, hàm `updateCountdown` sẽ gọi `showModal()`.</li>
+            <li>Hàm `showModal()` đơn giản thay đổi thuộc tính CSS `display` của phần tử `#modal-alert` từ `none` thành `flex`, làm cho modal hiển thị và căn giữa màn hình.</li>
+            <li>Modal có các nút đóng (`&times;` và "Đã hiểu") và chức năng click ra ngoài nền tối để ẩn modal, sử dụng hàm `closeModal()` đã định nghĩa.</li>
+        </ul>
+
+        <p><strong>4. Tích hợp với Domain/Hosting (Đồng bộ thời gian Server):</strong></p>
+        <p>Trong môi trường thực tế, đặc biệt là các bài thi hoặc sự kiện quan trọng, việc chỉ dựa vào đồng hồ của trình duyệt (client-side timer) có nhiều rủi ro:</p>
+        <ul>
+            <li><strong>Gian lận:</strong> Người dùng có thể chỉnh giờ hệ thống trên máy tính của họ để "gian lận" thời gian.</li>
+            <li><strong>Throttling trình duyệt:</strong> Các trình duyệt hiện đại (như Chrome) có thể làm chậm các `setInterval` khi tab không được focus (ví dụ: người dùng chuyển sang tab khác) để tiết kiệm pin và tài nguyên. Điều này khiến đồng hồ bị sai lệch khi người dùng quay lại tab.</li>
+        </ul>
+        <p>Để khắc phục, cần áp dụng <strong>đồng bộ thời gian với Server</strong>:</p>
+        <ul>
+            <li><strong>Server định đoạt:</strong> Thay vì client tự đếm lùi, máy chủ sẽ tính toán và gửi về client một <strong>mốc thời gian kết thúc chính xác</strong> (thường là một Unix timestamp trong tương lai).</li>
+            <li><strong>Client chỉ hiển thị:</strong> JavaScript ở client sẽ lưu trữ mốc thời gian kết thúc này. Mỗi giây, thay vì trừ đi một giây (`totalSecondsLeft--`), client sẽ tính lại `Thời gian còn lại = Mốc kết thúc (từ server) - Thời gian hiện tại của client (Date.now())`.</li>
+            <li><strong>Lợi ích:</strong> Dù trình duyệt có bị lag hay người dùng có chỉnh giờ, đồng hồ sẽ luôn hiển thị khoảng thời gian chính xác so với mốc mà server đã định, tự động bù trừ mọi sai lệch.</li>
+        </ul>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

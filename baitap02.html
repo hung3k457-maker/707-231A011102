@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 2 - Form Đăng Ký</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS riêng cho phần giải thích */
+        .explanation-section {
+            background-color: #f7f7e6; /* Nền vàng nhạt */
+            border-left: 5px solid #e67e22; /* Viền cam đậm bên trái */
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        .explanation-section h3 {
+            color: #e67e22; /* Màu tiêu đề */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .explanation-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .explanation-section ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #333;
+        }
+        .explanation-section ul li {
+            margin-bottom: 5px;
+        }
+        .explanation-section strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bài tập 2: Form Đăng Ký Người Dùng</h1>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="baitap01.html">Bài tập 1</a>
+            <a href="baitap02.html" class="active">Bài tập 2</a>
+            <a href="baitap03.html">Bài tập 3</a>
+        </nav>
+    </header>
+
+    <main class="container" id="baitap02-page">
+        <h2>Đăng ký tài khoản mới</h2>
+        <form id="register-form" class="form-container">
+            <div class="form-group">
+                <label for="fullname">Họ tên:</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Nhập họ tên của bạn">
+                <span class="error-text" id="error-fullname"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Nhập địa chỉ email">
+                <span class="error-text" id="error-email"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu:</label>
+                <input type="password" id="password" name="password" placeholder="Tạo mật khẩu">
+                <small>Tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường và số.</small>
+                <span class="error-text" id="error-password"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="terms" name="terms">
+                <label for="terms">Đồng ý với điều khoản sử dụng</label>
+                <span class="error-text" id="error-terms" style="display: block;"></span>
+            </div>
+
+            <button type="submit">Đăng ký</button>
+        </form>
+        <div id="success-message" class="success-message" style="display: none;">
+            Đăng ký thành công! Dữ liệu đã được lưu vào LocalStorage.
+        </div>
+
+        <div class="explanation-section">
+            <h3>Giải thích Logic tư duy (Bài tập 2)</h3>
+            <p><strong>1. Xử lý sự kiện submit:</strong></p>
+            <ul>
+                <li>Sử dụng `e.preventDefault()` trong hàm xử lý sự kiện `submit` của form. Điều này cực kỳ quan trọng để <strong>ngăn trình duyệt tải lại trang</strong> khi người dùng nhấn nút "Đăng ký". Nhờ đó, JavaScript có thể kiểm tra dữ liệu, hiển thị lỗi mà không làm mất trạng thái của form.</li>
+                <li>Trước khi thực hiện validate mới, tất cả các thông báo lỗi và thông báo thành công cũ đều được reset để đảm bảo trạng thái form luôn chính xác.</li>
+            </ul>
+
+            <p><strong>2. JavaScript Validation:</strong></p>
+            <ul>
+                <li><strong>Họ tên:</strong> Kiểm tra không được để trống và có độ dài tối thiểu.</li>
+                <li><strong>Email:</strong> Sử dụng <strong>Regular Expression (Regex)</strong> (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) để kiểm tra định dạng email chuẩn. Đây là cách hiệu quả để đảm bảo email có cấu trúc hợp lệ (ví dụ: `user@domain.com`).</li>
+                <li><strong>Mật khẩu:</strong> Sử dụng Regex phức tạp hơn (`/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/`) để đảm bảo mật khẩu đáp ứng các tiêu chí mạnh:
+                    <ul>
+                        <li>`(?=.*\d)`: Phải chứa ít nhất một chữ số.</li>
+                        <li>`(?=.*[a-z])`: Phải chứa ít nhất một chữ cái thường.</li>
+                        <li>`(?=.*[A-Z])`: Phải chứa ít nhất một chữ cái hoa.</li>
+                        <li>`.{8,}`: Phải có tổng cộng ít nhất 8 ký tự.</li>
+                    </ul>
+                </li>
+                <li><strong>Checkbox "Đồng ý điều khoản":</strong> Kiểm tra thuộc tính `input.checked` để đảm bảo người dùng đã đồng ý.</li>
+                <li>Mọi lỗi validation đều được hiển thị rõ ràng bên dưới trường input tương ứng.</li>
+            </ul>
+
+            <p><strong>3. Bảo mật dữ liệu cục bộ (LocalStorage):</strong></p>
+            <ul>
+                <li>Sau khi form được validate hợp lệ, dữ liệu người dùng (tên, email, mật khẩu) được gom lại thành một đối tượng JavaScript.</li>
+                <li>Đối tượng này sau đó được chuyển đổi thành chuỗi JSON bằng `JSON.stringify()` trước khi lưu vào `localStorage`. `localStorage` chỉ có thể lưu trữ dữ liệu dưới dạng chuỗi khóa-giá trị.</li>
+                <li><strong>Logic tư duy về bảo mật:</strong>
+                    <ul>
+                        <li>Tôi nhận thức rằng <strong>LocalStorage KHÔNG PHẢI là nơi an toàn</strong> để lưu trữ thông tin nhạy cảm như mật khẩu trong một ứng dụng thực tế. Dữ liệu trong `localStorage` có thể dễ dàng bị truy cập hoặc sửa đổi thông qua công cụ phát triển của trình duyệt (DevTools) hoặc bởi các script độc hại (Cross-Site Scripting - XSS) nếu trang web không được bảo mật tốt.</li>
+                        <li>Việc lưu mật khẩu trực tiếp vào `localStorage` trong bài tập này chỉ mang tính chất minh họa cho việc sử dụng `localStorage` và validation. Trong môi trường production, mật khẩu luôn phải được băm (hash) và gửi qua kết nối HTTPS an toàn đến máy chủ để lưu trữ.</li>
+                    </ul>
+                </li>
+            </ul>

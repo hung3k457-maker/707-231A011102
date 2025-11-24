@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 1 - Danh sách sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS riêng cho phần giải thích */
+        .explanation-section {
+            background-color: #e8f5e9; /* Nền xanh nhạt */
+            border-left: 5px solid #27ae60; /* Viền xanh đậm bên trái */
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        .explanation-section h3 {
+            color: #27ae60; /* Màu tiêu đề */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .explanation-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .explanation-section ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #333;
+        }
+        .explanation-section ul li {
+            margin-bottom: 5px;
+        }
+        .explanation-section strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bài tập 1: Danh sách sản phẩm và Tìm kiếm</h1>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="baitap01.html" class="active">Bài tập 1</a>
+            <a href="baitap02.html">Bài tập 2</a>
+            <a href="baitap03.html">Bài tập 3</a>
+        </nav>
+    </header>
+
+    <main class="container" id="baitap01-page">
+        <h2>Danh sách sản phẩm</h2>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm theo tên...">
+            <button id="search-btn">Tìm kiếm</button>
+        </div>
+        <div id="product-list" class="product-grid">
+            </div>
+        <p id="search-error" class="error-message" style="display: none;">Không tìm thấy sản phẩm nào phù hợp.</p>
+
+        <div class="explanation-section">
+            <h3>Giải thích Logic tư duy (Bài tập 1)</h3>
+            <p><strong>1. Xử lý Input Người dùng và Tối ưu Tìm kiếm:</strong></p>
+            <ul>
+                <li>Khi người dùng nhập từ khóa tìm kiếm, giá trị input được lấy và xử lý qua 2 bước quan trọng:
+                    <ul>
+                        <li>`trim()`: Loại bỏ các khoảng trắng thừa ở đầu và cuối chuỗi. Điều này ngăn chặn các lỗi tìm kiếm do người dùng vô tình gõ thừa dấu cách.</li>
+                        <li>`toLowerCase()`: Chuyển đổi toàn bộ từ khóa tìm kiếm về chữ thường. Tương tự, tên sản phẩm trong dữ liệu gốc cũng được chuyển về chữ thường trước khi so sánh. Việc này đảm bảo chức năng tìm kiếm <strong>không phân biệt chữ hoa/thường</strong>, mang lại trải nghiệm thân thiện và chính xác hơn cho người dùng.</li>
+                    </ul>
+                </li>
+                <li>Sử dụng phương thức `filter()` của JavaScript để tạo một mảng mới chỉ chứa các sản phẩm có tên trùng khớp với từ khóa.</li>
+                <li>Nếu không tìm thấy sản phẩm nào, một thông báo lỗi sẽ được hiển thị thay vì một danh sách trống.</li>
+            </ul>
+
+            <p><strong>2. Tránh Lỗi Injection (Context này):</strong></p>
+            <ul>
+                <li>Trong ngữ cảnh của bài tập này (chỉ hiển thị dữ liệu tĩnh từ mảng JavaScript), việc xử lý input bằng cách chỉ sử dụng giá trị chuỗi để so sánh và không thực thi nó dưới dạng mã HTML hay JavaScript đã đủ để <strong>tránh các lỗi injection cơ bản như Cross-Site Scripting (XSS)</strong>. Dữ liệu sản phẩm được chèn vào DOM dưới dạng `textContent` (hoặc thông qua template literal an toàn nếu không chứa input người dùng trực tiếp), không có khả năng thực thi mã độc.</li>
+                <li>Trong các ứng dụng phức tạp hơn với dữ liệu từ server, cần có các biện pháp mã hóa (sanitization) mạnh mẽ hơn cho mọi dữ liệu hiển thị.</li>
+            </ul>
+
+            <p><strong>3. CSS Responsive với Flexbox/Grid:</strong></p>
+            <ul>
+                <li>Đối với danh sách sản phẩm, tôi đã sử dụng <strong>CSS Grid</strong> với `grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));`. Điều này cho phép các thẻ sản phẩm tự động sắp xếp thành nhiều cột và xuống dòng linh hoạt khi kích thước màn hình thay đổi. Mỗi thẻ sẽ cố gắng giữ chiều rộng tối thiểu là `250px`.</li>
+                <li>Thanh tìm kiếm (`.search-bar`) sử dụng <strong>Flexbox</strong> (`display: flex;`) để căn chỉnh ô input và nút "Tìm kiếm" trên cùng một hàng một cách gọn gàng. Trên màn hình nhỏ, Flexbox sẽ tự động chuyển sang bố cục cột (`flex-direction: column;`) để tối ưu không gian.</li>
+            </ul>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

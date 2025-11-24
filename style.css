@@ -1,0 +1,492 @@
+/* ============================
+   RESET & GLOBAL STYLES
+============================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    line-height: 1.6;
+    color: #333;
+}
+
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+header nav {
+    margin-top: 10px;
+}
+
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 8px 15px;
+    transition: background 0.3s ease, border-radius 0.3s ease;
+    border-radius: 5px;
+}
+
+header nav a:hover {
+    background: #34495e;
+}
+
+header nav a.active {
+    font-weight: bold;
+    background: #3498db;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Utility Classes for Messages */
+.error-message {
+    color: #e74c3c;
+    font-weight: bold;
+    padding: 12px 15px;
+    background: #fdf2f2;
+    border: 1px solid #e74c3c;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.success-message {
+    color: #27ae60;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: #e8f8f0;
+    border: 1px solid #27ae60;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    header nav a {
+        margin: 0 8px;
+        padding: 6px 10px;
+    }
+    .container {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ============================
+   STYLE RIÊNG: BÀI TẬP 1 (Grid & Search)
+============================ */
+.search-bar {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+    border-color: #3498db;
+}
+
+.search-bar button {
+    padding: 12px 28px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.search-bar button:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+/* Responsive Grid cho sản phẩm */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Tăng kích thước tối thiểu */
+    gap: 30px; /* Tăng khoảng cách */
+}
+
+.product-card {
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 10px; /* Bo góc hơn */
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #fff;
+    display: flex; /* Dùng flex cho nội dung card */
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 180px; /* Cố định chiều cao ảnh */
+    object-fit: contain; /* Đảm bảo ảnh không bị méo */
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #f9f9f9; /* Nền ảnh nhẹ */
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #2c3e50;
+}
+
+.product-price {
+    color: #e67e22;
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .search-bar {
+        flex-direction: column;
+    }
+    .search-bar button {
+        width: 100%;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 cột trên màn hình nhỏ */
+    }
+}
+
+
+/* ... (phần code bạn đã gửi) ... */
+
+/* ============================
+   STYLE RIÊNG: BÀI TẬP 2 (Form & Validations)
+============================ */
+.form-container {
+    max-width: 550px;
+    margin: auto;
+    background: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05); /* Đã sửa lỗi thiếu giá trị */
+}
+
+.form-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* Thêm màu đỏ cho input khi có lỗi */
+.form-group input.invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+
+/* Style cho checkbox group dùng flexbox */
+.checkbox-group {
+    flex-direction: row; /* Trở lại hàng ngang */
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+    user-select: none; /* Không cho chọn text label */
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #3498db; /* Đổi màu checkbox */
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #777;
+    font-size: 0.88rem;
+}
+
+.error-text {
+    color: #e74c3c;
+    font-size: 0.875rem;
+    margin-top: 6px;
+    min-height: 1.2em; /* Giữ chỗ tránh nhảy layout khi hiện lỗi */
+    display: block; /* Đảm bảo lỗi chiếm dòng riêng */
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.15rem;
+    font-weight: bold;
+    transition: background 0.2s ease, transform 0.1s ease;
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    background: #229a54;
+    transform: translateY(-2px);
+}
+
+
+/* ============================
+   STYLE RIÊNG: BÀI TẬP 3 (Timer, Animation & Modal)
+============================ */
+.timer-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.timer-container h2 {
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    border-bottom: none; /* Bỏ border dưới cho h2 ở đây */
+    padding-bottom: 0;
+}
+
+#timer-display {
+    font-family: 'Roboto Mono', monospace; /* Font dạng số điện tử */
+    font-size: 6rem; /* Kích thước lớn hơn */
+    font-weight: bold;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+    letter-spacing: -2px; /* Dãn chữ một chút */
+    display: inline-block; /* Để animation hoạt động tốt hơn */
+    padding: 10px 20px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+}
+
+/* Class 'urgent' được thêm vào bằng JS khi còn dưới 1 phút */
+#timer-display.urgent {
+    color: #e74c3c !important; /* Màu đỏ báo động, dùng !important để ưu tiên */
+    animation: blinker 1s linear infinite alternate; /* Hiệu ứng nhấp nháy, thêm alternate */
+    background: #fdf2f2;
+    box-shadow: inset 0 0 15px rgba(231, 76, 60, 0.2);
+}
+
+/* Định nghĩa animation nhấp nháy */
+@keyframes blinker {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Modal Styles --- */
+.modal {
+    display: none; /* Ẩn mặc định - RẤT QUAN TRỌNG */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Nền tối mờ hơn */
+    backdrop-filter: blur(5px); /* Hiệu ứng mờ nền rõ hơn */
+    /* display: flex; <--- DÒNG NÀY ĐÃ ĐƯỢC XÓA HOẶC COMMENT ĐỂ MODAL KHÔNG HIỂN THỊ MẶC ĐỊNH */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 35px 40px;
+    border: none; /* Bỏ border */
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+/* Hiệu ứng trượt modal từ trên xuống */
+@keyframes modalSlideIn {
+    from { transform: translateY(-80px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-content p {
+    font-size: 1.3rem;
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 20px 0 30px 0;
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 36px; /* Lớn hơn */
+    font-weight: normal; /* Không quá đậm */
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #555;
+    transform: rotate(90deg);
+}
+
+.btn-modal-close {
+    padding: 12px 30px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-modal-close:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+/* THÊM STYLE CHO KHU VỰC NÚT ĐIỀU KHIỂN */
+.timer-controls {
+    margin-top: 30px;
+}
+
+.btn-timer-control {
+    padding: 12px 30px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.1s ease;
+    min-width: 250px; /* Giúp nút cân đối hơn */
+}
+
+/* Hiệu ứng Hover, nhưng KHÔNG áp dụng khi nút bị disabled */
+.btn-timer-control:hover:not(:disabled) {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Style khi nút bị vô hiệu hóa (disabled) */
+.btn-timer-control:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* Responsive cho timer */
+@media (max-width: 600px) {
+    #timer-display {
+        font-size: 4rem;
+        padding: 8px 15px;
+    }
+    .modal-content {
+        padding: 25px 25px;
+        max-width: 90%;
+    }
+    .modal-content p {
+        font-size: 1.1rem;
+    }
+    .close-modal {
+        font-size: 30px;
+        top: 8px;
+        right: 15px;
+    }
+}
